@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NEUROBEAT — Follow the beat. Avoid the fake.</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Ambient Cyber Backdrop -->
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-purple" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-cyan" aria-hidden="true"></div>
+
+    <!-- Achievement / Skin Unlock Toast Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- ==================== HOME / SONG SELECT SCREEN ==================== -->
+    <section id="screen-home" class="screen screen-active">
+      <header class="top-bar">
+        <div class="brand-block">
+          <div class="logo-row">
+            <div class="logo-mark" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="32" height="32">
+                <defs>
+                  <linearGradient id="nbLogoGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#06b6d4" />
+                    <stop offset="100%" stop-color="#a855f7" />
+                  </linearGradient>
+                </defs>
+                <rect x="2" y="2" width="32" height="32" rx="9" fill="#0d1120" stroke="url(#nbLogoGrad)" stroke-width="2.2" />
+                <path d="M9 22 V14 M14 25 V10 M19 23 V13 M24 26 V9 M28 20 V16" stroke="url(#nbLogoGrad)" stroke-width="2.6" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div>
+              <h1 class="brand-title">NEURO<span>BEAT</span></h1>
+              <p class="brand-tagline">Follow the beat. Avoid the fake.</p>
+            </div>
+          </div>
+          <!-- Subtle NeuroCall Home Branding -->
+          <div class="neurocall-home-group">
+            <div class="neurocall-pill" title="Subtly powered by NeuroCall — Business Call Security">
+              <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true">
+                <path d="M10 1.8 L16.8 4.6 V9.6 C16.8 13.8 13.9 16.9 10 18.2 C6.1 16.9 3.2 13.8 3.2 9.6 V4.6 Z" fill="none" stroke="#22d3ee" stroke-width="1.8" />
+                <path d="M6.8 10.2 H8.5 L9.7 7.6 L11.1 12.6 L12.2 10.2 H13.5" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Powered by <strong>NeuroCall</strong></span>
+            </div>
+            <a id="link-home-neurocall" href="neurocall-demo.html" class="neurocall-curious-link">
+              Curious how NeuroCall works?
+            </a>
+          </div>
+        </div>
+
+        <nav class="top-actions" aria-label="Arcade menus">
+          <button id="btn-open-skins" class="icon-btn" title="Tile Skins">
+            <span class="btn-icon">◆</span>
+            <span class="btn-label">Skins</span>
+          </button>
+          <button id="btn-open-achievements" class="icon-btn" title="Achievements">
+            <span class="btn-icon">★</span>
+            <span class="btn-label">Badges</span>
+          </button>
+          <button id="btn-open-leaderboard" class="icon-btn" title="Leaderboard">
+            <span class="btn-icon">♛</span>
+            <span class="btn-label">Ranks</span>
+          </button>
+          <button id="btn-open-settings" class="icon-btn" title="Audio & Calibration">
+            <span class="btn-icon">⚙</span>
+            <span class="btn-label">Setup</span>
+          </button>
+          <button id="btn-home-mute" class="icon-btn icon-only" title="Toggle Mute" aria-label="Toggle Mute">
+            🔊
+          </button>
+        </nav>
+      </header>
+
+      <main class="home-content">
+        <!-- Daily Challenge + Player Summary Row -->
+        <div class="hero-strip">
+          <div id="daily-challenge-card" class="daily-card">
+            <div class="daily-left">
+              <div class="daily-kicker">
+                <span class="pulse-dot"></span>
+                <span>DAILY SONG CHALLENGE</span>
+                <span id="daily-date-label" class="daily-date"></span>
+              </div>
+              <div class="daily-info">
+                <strong id="daily-track-name">NEON OVERDRIVE</strong>
+                <span id="daily-meta" class="daily-meta">HARD • TARGET 32,000</span>
+              </div>
+            </div>
+            <div class="daily-right">
+              <span id="daily-status-badge" class="daily-status">READY</span>
+              <button id="btn-play-daily" class="btn btn-daily">PLAY DAILY</button>
+            </div>
+          </div>
+
+          <div class="stats-mini-card">
+            <div class="stat-pill">
+              <span class="stat-k">CLEARED</span>
+              <strong id="home-stat-cleared">0</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-k">MAX COMBO</span>
+              <strong id="home-stat-combo">0x</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-k">AVOIDED</span>
+              <strong id="home-stat-dodged">0</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-k">ENDLESS WAVE</span>
+              <strong id="home-stat-endless">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Difficulty & Mode Control Bar -->
+        <section class="controls-bar" aria-label="Difficulty and Mode">
+          <div class="diff-group" role="group" aria-label="Select difficulty">
+            <span class="group-label">DIFFICULTY</span>
+            <div class="diff-pills">
+              <button class="diff-btn" data-diff="easy">EASY</button>
+              <button class="diff-btn active" data-diff="normal">NORMAL</button>
+              <button class="diff-btn" data-diff="hard">HARD</button>
+              <button class="diff-btn" data-diff="insane">INSANE</button>
+            </div>
+          </div>
+
+          <div class="mode-group">
+            <span class="group-label">MODE</span>
+            <div class="mode-pills">
+              <button id="btn-mode-standard" class="mode-btn active" data-mode="standard">ARCADE SONG</button>
+              <button id="btn-mode-endless" class="mode-btn" data-mode="endless">∞ ENDLESS SURVIVAL</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Song Library Grid -->
+        <section class="library-section">
+          <div class="section-header">
+            <h2>SELECT TRACK</h2>
+            <span class="section-hint">Click preview to audition the drop • All audio CC0 royalty-free</span>
+          </div>
+          <div id="track-grid" class="track-grid"></div>
+        </section>
+
+        <!-- Compact Legend / How to Play -->
+        <footer class="legend-bar">
+          <div class="legend-item">
+            <span class="swatch swatch-normal"></span>
+            <span><strong>Tap Music Tiles</strong> in sync (Keys <code>D F J K</code> or Tap Lanes)</span>
+          </div>
+          <div class="legend-item">
+            <span class="swatch swatch-scammer"></span>
+            <span><strong>Avoid AI SCAM Tiles</strong> — One tap triggers instant elimination!</span>
+          </div>
+          <div class="legend-item">
+            <span class="swatch swatch-signal"></span>
+            <span><strong>NeuroCall Signal</strong> — Bonus +500 &amp; +10% Signal Health</span>
+          </div>
+        </footer>
+      </main>
+    </section>
+
+    <!-- ==================== GAMEPLAY SCREEN ==================== -->
+    <section id="screen-game" class="screen">
+      <header class="game-hud">
+        <div class="hud-left">
+          <div class="hud-track-meta">
+            <span id="hud-track-title" class="hud-title">NEON OVERDRIVE</span>
+            <span id="hud-section-pill" class="hud-section">BOOT SEQUENCE</span>
+          </div>
+          <div class="health-wrap" title="Signal Integrity (Health)">
+            <span class="health-label">SIGNAL</span>
+            <div class="health-track">
+              <div id="hud-health-bar" class="health-fill" style="width: 100%"></div>
+            </div>
+            <span id="hud-health-val" class="health-val">100%</span>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div id="hud-score" class="hud-score">0</div>
+          <div class="hud-sub">
+            <span id="hud-accuracy">100.0%</span>
+            <span class="sep">•</span>
+            <span id="hud-diff-tag">NORMAL</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-game-mute" class="hud-ctrl-btn" title="Mute / Unmute (M)" aria-label="Mute">🔊</button>
+          <button id="btn-game-restart" class="hud-ctrl-btn" title="Restart (R)" aria-label="Restart">↻</button>
+          <button id="btn-game-pause" class="hud-ctrl-btn" title="Pause (Esc)" aria-label="Pause">⏸</button>
+        </div>
+      </header>
+
+      <div class="playfield-shell">
+        <!-- Left Desktop Arcade Wing -->
+        <aside class="arcade-wing wing-left" aria-hidden="true">
+          <div class="wing-card">
+            <span class="wing-label">COMBO STREAK</span>
+            <div id="wing-combo" class="wing-combo">0x</div>
+            <div id="wing-mult" class="wing-mult">1x MULTIPLIER</div>
+          </div>
+          <div class="wing-card">
+            <span class="wing-label">LIVE SPECTRUM</span>
+            <div id="wing-eq" class="wing-eq"></div>
+          </div>
+        </aside>
+
+        <!-- Center 4-Lane Canvas Highway -->
+        <div class="highway-wrap">
+          <canvas id="game-canvas"></canvas>
+          <div id="highway-combo-float" class="highway-combo-float" aria-hidden="true"></div>
+        </div>
+
+        <!-- Right Desktop Arcade Wing -->
+        <aside class="arcade-wing wing-right" aria-hidden="true">
+          <div class="wing-card">
+            <span class="wing-label">TRACK PROGRESS</span>
+            <div class="progress-bar-outer">
+              <div id="wing-progress-fill" class="progress-bar-inner" style="width: 0%"></div>
+            </div>
+            <div id="wing-wave-label" class="wing-sub">0% COMPLETE</div>
+          </div>
+          <div class="wing-card wing-neurocall">
+            <div class="nc-status-row">
+              <span class="pulse-dot emerald"></span>
+              <span>NEUROCALL SIGNAL</span>
+            </div>
+            <div class="wing-mini-stats">
+              <div><span>DODGED</span><strong id="wing-dodged">0</strong></div>
+              <div><span>SIGNALS</span><strong id="wing-signals">0</strong></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== PAUSE MODAL ==================== -->
+    <div id="modal-pause" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="modal-card modal-compact">
+        <h2 id="pause-title" class="modal-heading">SIGNAL PAUSED</h2>
+        <p id="pause-subtitle" class="modal-sub">Catch your breath. Keep your ears sharp.</p>
+
+        <div class="pause-vol-row">
+          <label for="pause-volume">MASTER VOLUME</label>
+          <input id="pause-volume" type="range" min="0" max="100" value="85" />
+          <span id="pause-volume-val">85%</span>
+        </div>
+
+        <div class="modal-actions-col">
+          <button id="btn-resume" class="btn btn-primary btn-lg">RESUME BEAT</button>
+          <button id="btn-pause-restart" class="btn btn-secondary">RESTART TRACK</button>
+          <button id="btn-pause-settings" class="btn btn-ghost">AUDIO CALIBRATION</button>
+          <button id="btn-pause-quit" class="btn btn-danger-ghost">EXIT TO SONG SELECT</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== FUNNY SCAMMER ELIMINATION MODAL ==================== -->
+    <div id="modal-scammer" class="modal-backdrop modal-scammer-bg hidden" role="dialog" aria-modal="true" aria-labelledby="scammer-headline">
+      <div class="scammer-card">
+        <div class="crt-scanlines" aria-hidden="true"></div>
+        <div class="scammer-alert-tag">⚠ SECURITY BREACH // FAKE WAVEFORM TAPPED ⚠</div>
+
+        <!-- Animated Glitchy Scammer Character SVG -->
+        <div class="scammer-stage">
+          <div class="scammer-speech" id="scammer-speech">FREE 999x COMBO?!</div>
+          <div class="scammer-avatar" aria-hidden="true">
+            <svg viewBox="0 0 180 160" width="168" height="150" class="scammer-svg">
+              <!-- Aura Glitch Rings -->
+              <circle cx="90" cy="84" r="64" fill="rgba(255,42,85,0.16)" stroke="#ff2a55" stroke-width="2" stroke-dasharray="10 6" />
+              <!-- Hoodie / Shoulders -->
+              <path d="M36 150 C38 112 60 100 90 100 C120 100 142 112 144 150 Z" fill="#181224" stroke="#ff2a55" stroke-width="2.5" />
+              <!-- Head -->
+              <rect x="56" y="34" width="68" height="68" rx="22" fill="#231934" stroke="#ff7a18" stroke-width="2.5" />
+              <!-- Glitch Antenna / Spoof Horns -->
+              <path d="M68 34 L60 14 M112 34 L120 14" stroke="#ff2a55" stroke-width="3" stroke-linecap="round" />
+              <circle cx="60" cy="14" r="4" fill="#ff7a18" />
+              <circle cx="120" cy="14" r="4" fill="#06b6d4" />
+              <!-- Glitchy Cyber Shades -->
+              <rect x="63" y="54" width="24" height="14" rx="3" fill="#ff2a55" />
+              <rect x="93" y="54" width="24" height="14" rx="3" fill="#06b6d4" />
+              <rect x="86" y="58" width="8" height="4" fill="#f8fafc" />
+              <!-- Pixel Eye Glint -->
+              <rect x="68" y="58" width="8" height="4" fill="#fef08a" />
+              <rect x="98" y="58" width="8" height="4" fill="#fef08a" />
+              <!-- Smug Glitch Grin -->
+              <path d="M72 80 Q90 93 108 80" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+              <path d="M77 82 L77 86 M85 84 L85 88 M95 84 L95 88 M103 82 L103 86" stroke="#ff2a55" stroke-width="2" />
+              <!-- Fake Ringing Phone in Hand -->
+              <g class="scammer-phone">
+                <rect x="128" y="72" width="28" height="46" rx="6" fill="#0f172a" stroke="#ff2a55" stroke-width="2.5" />
+                <rect x="133" y="78" width="18" height="28" rx="2" fill="#ff2a55" opacity="0.85" />
+                <text x="142" y="96" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">!</text>
+                <path d="M160 76 Q168 86 160 96" fill="none" stroke="#ff7a18" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M165 70 Q176 86 165 102" fill="none" stroke="#fef08a" stroke-width="2" stroke-linecap="round" />
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <h2 id="scammer-headline" class="scammer-headline" data-text="YOU SELECTED A SCAMMER!">YOU SELECTED A SCAMMER!</h2>
+        <p id="scammer-caption" class="scammer-caption">BRO TRUSTED THE WRONG BEAT.</p>
+        <div id="scammer-title-badge" class="scammer-rank-pill">TITLE: CERTIFIED CLICKBAIT VICTIM</div>
+
+        <div class="result-stats-grid scammer-stats-grid">
+          <div class="res-stat">
+            <span>SCORE</span>
+            <strong id="scammer-score">0</strong>
+          </div>
+          <div class="res-stat">
+            <span>ACCURACY</span>
+            <strong id="scammer-accuracy">100%</strong>
+          </div>
+          <div class="res-stat">
+            <span>BEST COMBO</span>
+            <strong id="scammer-combo">0x</strong>
+          </div>
+          <div class="res-stat">
+            <span>SURVIVED</span>
+            <strong id="scammer-progress">0%</strong>
+          </div>
+        </div>
+
+        <div id="scammer-unlocks" class="unlocks-strip hidden"></div>
+
+        <div class="modal-actions-row">
+          <button id="btn-scammer-retry" class="btn btn-danger btn-lg">PLAY AGAIN</button>
+          <button id="btn-scammer-share" class="btn btn-secondary">SHARE SCORE</button>
+          <button id="btn-scammer-home" class="btn btn-ghost">SONG SELECT</button>
+        </div>
+
+        <!-- Section 2: Separate Premium NeuroCall Product Discovery -->
+        <div class="nc-discovery-divider" aria-hidden="true"></div>
+        <section class="nc-discovery-card" aria-label="NeuroCall product discovery">
+          <div class="nc-discovery-head">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path d="M12 2.2 L20 5.5 V11.5 C20 16.5 16.5 20.2 12 21.8 C7.5 20.2 4 16.5 4 11.5 V5.5 Z" fill="rgba(6,182,212,0.14)" stroke="#22d3ee" stroke-width="1.8" />
+              <path d="M8.3 12.2 H10.3 L11.7 9.1 L13.3 14.9 L14.6 12.2 H16.1" fill="none" stroke="#34d399" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>NEUROCALL • BUSINESS CALL SECURITY</span>
+          </div>
+          <h3 class="nc-discovery-title">In the game, you spotted the scammer too late. What about real business calls?</h3>
+          <p class="nc-discovery-text">
+            AI-powered voice impersonation and fraudulent calls can create serious risks for businesses. Discover how NeuroCall helps organisations address call security.
+          </p>
+          <div class="nc-discovery-footer">
+            <a id="btn-scammer-book-demo" href="neurocall-demo.html" class="btn btn-neurocall-demo">
+              BOOK A NEUROCALL DEMO
+            </a>
+            <span class="nc-discovery-note">Optional live walkthrough • Takes 30 seconds</span>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ==================== CLEARED / HEALTH LOST RESULT MODAL ==================== -->
+    <div id="modal-result" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="result-headline">
+      <div class="modal-card result-card">
+        <div class="result-top">
+          <div>
+            <div id="result-kicker" class="result-kicker">SIGNAL VERIFIED</div>
+            <h2 id="result-headline" class="modal-heading">TRACK CLEARED!</h2>
+            <p id="result-track-meta" class="modal-sub">NEON OVERDRIVE • NORMAL</p>
+          </div>
+          <div id="result-grade" class="grade-stamp">S+</div>
+        </div>
+
+        <div id="result-new-best" class="new-best-banner hidden">★ NEW PERSONAL BEST RECORD!</div>
+
+        <div class="result-stats-grid">
+          <div class="res-stat">
+            <span>SCORE</span>
+            <strong id="result-score">0</strong>
+          </div>
+          <div class="res-stat">
+            <span>MAX COMBO</span>
+            <strong id="result-combo">0x</strong>
+          </div>
+          <div class="res-stat">
+            <span>ACCURACY</span>
+            <strong id="result-accuracy">100%</strong>
+          </div>
+          <div class="res-stat">
+            <span>SCAMS AVOIDED</span>
+            <strong id="result-dodged">0</strong>
+          </div>
+        </div>
+
+        <div class="judgement-breakdown">
+          <span class="jb perfect">PERFECT <strong id="res-perfect">0</strong></span>
+          <span class="jb good">GOOD <strong id="res-good">0</strong></span>
+          <span class="jb miss">MISS <strong id="res-miss">0</strong></span>
+          <span class="jb signal">NC SIGNALS <strong id="res-signals">0</strong></span>
+        </div>
+
+        <div id="result-unlocks" class="unlocks-strip hidden"></div>
+
+        <div class="modal-actions-row">
+          <button id="btn-result-retry" class="btn btn-primary btn-lg">PLAY AGAIN</button>
+          <button id="btn-result-share" class="btn btn-secondary">SHARE SCORE</button>
+          <button id="btn-result-home" class="btn btn-ghost">SONG SELECT</button>
+        </div>
+
+        <!-- Loss State: Separate NeuroCall Product Discovery -->
+        <div id="result-loss-discovery" class="hidden">
+          <div class="nc-discovery-divider" aria-hidden="true"></div>
+          <section class="nc-discovery-card" aria-label="NeuroCall product discovery">
+            <div class="nc-discovery-head">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                <path d="M12 2.2 L20 5.5 V11.5 C20 16.5 16.5 20.2 12 21.8 C7.5 20.2 4 16.5 4 11.5 V5.5 Z" fill="rgba(6,182,212,0.14)" stroke="#22d3ee" stroke-width="1.8" />
+                <path d="M8.3 12.2 H10.3 L11.7 9.1 L13.3 14.9 L14.6 12.2 H16.1" fill="none" stroke="#34d399" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>NEUROCALL • BUSINESS CALL SECURITY</span>
+            </div>
+            <h3 class="nc-discovery-title">In the game, you spotted the scammer too late. What about real business calls?</h3>
+            <p class="nc-discovery-text">
+              AI-powered voice impersonation and fraudulent calls can create serious risks for businesses. Discover how NeuroCall helps organisations address call security.
+            </p>
+            <div class="nc-discovery-footer">
+              <a id="btn-result-book-demo" href="neurocall-demo.html" class="btn btn-neurocall-demo">
+                BOOK A NEUROCALL DEMO
+              </a>
+              <span class="nc-discovery-note">Optional live walkthrough • Takes 30 seconds</span>
+            </div>
+          </section>
+        </div>
+
+        <!-- Victory State: Branded Ending + QR Code & Shareable Demo Link -->
+        <div class="neurocall-ending-card" id="result-neurocall-foot">
+          <div class="nc-ending-split">
+            <div class="nc-ending-copy">
+              <div class="nc-foot-badge">POWERED BY NEUROCALL</div>
+              <p id="result-neurocall-msg">Clean track clear! Want to explore how NeuroCall helps businesses address real-world call security?</p>
+              <div class="nc-share-demo-row">
+                <a id="result-demo-link" href="neurocall-demo.html" class="nc-demo-url-link">Open NeuroCall Demo Page →</a>
+                <button id="btn-copy-demo-link" type="button" class="btn btn-ghost btn-sm">Copy Demo Link</button>
+              </div>
+            </div>
+            <div class="nc-qr-box" title="Scan to open the NeuroCall Demo page">
+              <canvas id="result-demo-qr" width="112" height="112"></canvas>
+              <span>SCAN FOR DEMO</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SHARE SCORE CARD MODAL ==================== -->
+    <div id="modal-share" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="share-title">
+      <div class="modal-card modal-wide">
+        <div class="modal-header-row">
+          <h2 id="share-title" class="modal-heading">SHARE SCORE CARD</h2>
+          <button class="modal-close" data-close="modal-share" aria-label="Close">✕</button>
+        </div>
+        <div class="share-preview-wrap">
+          <img id="share-card-img" alt="NEUROBEAT Score Card" />
+        </div>
+        <div class="modal-actions-row">
+          <button id="btn-download-card" class="btn btn-primary">DOWNLOAD PNG CARD</button>
+          <button id="btn-copy-share" class="btn btn-secondary">COPY SUMMARY TEXT</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SKINS MODAL ==================== -->
+    <div id="modal-skins" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="skins-title">
+      <div class="modal-card modal-wide">
+        <div class="modal-header-row">
+          <h2 id="skins-title" class="modal-heading">UNLOCKABLE TILE SKINS</h2>
+          <button class="modal-close" data-close="modal-skins" aria-label="Close">✕</button>
+        </div>
+        <div id="skins-list" class="skins-grid"></div>
+      </div>
+    </div>
+
+    <!-- ==================== ACHIEVEMENTS MODAL ==================== -->
+    <div id="modal-achievements" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ach-title">
+      <div class="modal-card modal-wide">
+        <div class="modal-header-row">
+          <h2 id="ach-title" class="modal-heading">COMBO &amp; NEUROCALL BADGES</h2>
+          <button class="modal-close" data-close="modal-achievements" aria-label="Close">✕</button>
+        </div>
+        <div id="achievements-list" class="ach-grid"></div>
+      </div>
+    </div>
+
+    <!-- ==================== LEADERBOARD MODAL ==================== -->
+    <div id="modal-leaderboard" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+      <div class="modal-card modal-wide">
+        <div class="modal-header-row">
+          <h2 id="lb-title" class="modal-heading">LOCAL ARCADE LEADERBOARD</h2>
+          <button class="modal-close" data-close="modal-leaderboard" aria-label="Close">✕</button>
+        </div>
+        <div class="lb-toolbar">
+          <div class="lb-tabs">
+            <button class="lb-tab active" data-filter="all">ALL RUNS</button>
+            <button class="lb-tab" data-filter="endless">ENDLESS</button>
+            <button class="lb-tab" data-filter="daily">DAILY</button>
+          </div>
+          <div class="player-name-box">
+            <label for="input-player-name">CALLSIGN:</label>
+            <input id="input-player-name" type="text" maxlength="14" value="PLAYER_1" />
+          </div>
+        </div>
+        <div id="leaderboard-table-wrap" class="lb-table-wrap"></div>
+      </div>
+    </div>
+
+    <!-- ==================== SETTINGS & SOUND CALIBRATION MODAL ==================== -->
+    <div id="modal-settings" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="modal-card modal-wide">
+        <div class="modal-header-row">
+          <h2 id="settings-title" class="modal-heading">AUDIO &amp; CALIBRATION</h2>
+          <button class="modal-close" data-close="modal-settings" aria-label="Close">✕</button>
+        </div>
+
+        <div class="settings-grid">
+          <div class="setting-row">
+            <label for="set-volume">MASTER VOLUME</label>
+            <div class="range-wrap">
+              <input id="set-volume" type="range" min="0" max="100" value="85" />
+              <span id="set-volume-val">85%</span>
+            </div>
+          </div>
+          <div class="setting-row">
+            <label for="set-sfx-volume">SFX &amp; HIT SOUNDS</label>
+            <div class="range-wrap">
+              <input id="set-sfx-volume" type="range" min="0" max="100" value="90" />
+              <span id="set-sfx-volume-val">90%</span>
+            </div>
+          </div>
+          <div class="setting-row">
+            <label for="set-key-hints">SHOW LANE KEY LABELS (D F J K)</label>
+            <label class="toggle-switch">
+              <input id="set-key-hints" type="checkbox" checked />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="calibration-box">
+          <div class="cal-header">
+            <div>
+              <h3>SOUND OFFSET CALIBRATION</h3>
+              <p>Adjust if audio feels slightly early or late on Bluetooth headphones or speakers.</p>
+            </div>
+            <strong id="cal-offset-val" class="cal-value">0 ms</strong>
+          </div>
+
+          <div class="range-wrap">
+            <input id="set-calibration" type="range" min="-150" max="150" step="5" value="0" />
+            <button id="btn-cal-reset" class="btn btn-ghost btn-sm">RESET 0ms</button>
+          </div>
+
+          <div class="cal-tester">
+            <div class="cal-pulse-ring" id="cal-pulse-ring"></div>
+            <div class="cal-tester-info">
+              <strong id="cal-status-text">Interactive Beat Latency Tester</strong>
+              <span id="cal-sub-text">Start the 120 BPM pulse and tap Space or the button on each beat.</span>
+            </div>
+            <div class="cal-tester-btns">
+              <button id="btn-cal-toggle" class="btn btn-secondary btn-sm">START TEST</button>
+              <button id="btn-cal-tap" class="btn btn-primary btn-sm" disabled>TAP BEAT</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts loaded sequentially without ES-module CORS blockers so file:// works too -->
+  <script defer src="js/track-blueprints.js"></script>
+  <script defer src="js/audio-synth.js"></script>
+  <script defer src="js/audio-engine.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/qr-code.js"></script>
+  <script defer src="js/share-card.js"></script>
+  <script defer src="js/game-engine.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

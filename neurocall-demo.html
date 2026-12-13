@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroCall — Book a Business Call Security Demo</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="demo-body">
+  <div class="app-shell demo-shell">
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-cyan" aria-hidden="true"></div>
+
+    <header class="demo-header">
+      <div class="demo-brand">
+        <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+          <path d="M14 2.5 L23.5 6.4 V13.4 C23.5 19.3 19.4 23.7 14 25.5 C8.6 23.7 4.5 19.3 4.5 13.4 V6.4 Z" fill="rgba(6,182,212,0.14)" stroke="#22d3ee" stroke-width="2" />
+          <path d="M9.5 14.3 H11.9 L13.6 10.6 L15.5 17.6 L17.1 14.3 H18.9" fill="none" stroke="#34d399" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div>
+          <span class="demo-brand-name">NeuroCall</span>
+          <span class="demo-brand-sub">Business Call Security</span>
+        </div>
+      </div>
+
+      <a href="index.html" class="btn btn-ghost btn-sm demo-back-link">← Back to NEUROBEAT</a>
+    </header>
+
+    <main class="demo-main">
+      <section class="demo-intro-col">
+        <div class="demo-kicker">
+          <span class="pulse-dot emerald"></span>
+          <span>ENTERPRISE CALL SECURITY DEMO</span>
+        </div>
+
+        <h1 class="demo-h1">Address modern voice and call security risks across your organisation.</h1>
+
+        <p class="demo-lead">
+          AI-powered voice impersonation and fraudulent calls can create serious operational and financial risks for businesses. NeuroCall helps organisations evaluate and address call security with confidence.
+        </p>
+
+        <div class="demo-highlights">
+          <div class="demo-highlight-card">
+            <strong>Focused Product Walkthrough</strong>
+            <p>See how NeuroCall fits into existing business phone and communication workflows in a concise, live session.</p>
+          </div>
+          <div class="demo-highlight-card">
+            <strong>Tailored to Your Team</strong>
+            <p>Discuss your organisation's call handling processes, verification needs, and current phone security priorities.</p>
+          </div>
+          <div class="demo-highlight-card">
+            <strong>Zero Obligation</strong>
+            <p>Optional live demonstration designed for IT, security, operations, and leadership teams exploring NeuroCall.</p>
+          </div>
+        </div>
+
+        <div class="demo-origin-note">
+          <span>Came from <strong>NEUROBEAT</strong>?</span>
+          <a href="index.html">Return to the game anytime →</a>
+        </div>
+      </section>
+
+      <section class="demo-form-col">
+        <div id="demo-form-card" class="demo-card">
+          <h2 class="demo-form-title">Book a NeuroCall Demo</h2>
+          <p class="demo-form-sub">Share your details below and choose a preferred date for a personalised session.</p>
+
+          <form id="neurocall-demo-form" novalidate>
+            <div class="form-field">
+              <label for="demo-name">Full name <span class="req">*</span></label>
+              <input id="demo-name" name="fullName" type="text" autocomplete="name" placeholder="Alex Morgan" required />
+            </div>
+
+            <div class="form-field">
+              <label for="demo-email">Work email <span class="req">*</span></label>
+              <input id="demo-email" name="workEmail" type="email" autocomplete="email" placeholder="alex@company.com" required />
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="demo-company">Company name <span class="req">*</span></label>
+                <input id="demo-company" name="companyName" type="text" autocomplete="organization" placeholder="Acme Corp" required />
+              </div>
+
+              <div class="form-field">
+                <label for="demo-role">Job role <span class="req">*</span></label>
+                <input id="demo-role" name="jobRole" type="text" autocomplete="organization-title" placeholder="Head of Security" required />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="demo-date">Preferred demo date <span class="req">*</span></label>
+              <input id="demo-date" name="preferredDate" type="date" required />
+            </div>
+
+            <div class="form-field">
+              <label for="demo-challenges">Business phone-call security challenges <span class="opt">(optional)</span></label>
+              <textarea id="demo-challenges" name="challenges" rows="3" placeholder="Tell us about your team's call workflows or questions you'd like covered..."></textarea>
+            </div>
+
+            <p id="demo-form-error" class="form-error hidden" role="alert"></p>
+
+            <button id="btn-submit-demo" type="submit" class="btn btn-primary btn-lg demo-submit-btn">
+              Submit Request
+            </button>
+
+            <p class="demo-privacy-note">
+              Your request is optional and separate from NEUROBEAT gameplay.
+            </p>
+          </form>
+        </div>
+
+        <div id="demo-confirmation" class="demo-card demo-confirm-card hidden" aria-live="polite">
+          <div class="confirm-check" aria-hidden="true">✓</div>
+          <h2 class="demo-form-title">Demo Request Received</h2>
+          <p class="demo-form-sub">
+            Thank you for your interest in NeuroCall. Your demo request has been recorded with reference <strong id="confirm-ref-id">NC-DEMO-1001</strong>.
+          </p>
+
+          <div class="confirm-summary" id="confirm-summary"></div>
+
+          <div class="modal-actions-row">
+            <a href="index.html" class="btn btn-primary btn-lg" style="text-align:center;text-decoration:none;">
+              Back to NEUROBEAT
+            </a>
+            <button id="btn-another-request" type="button" class="btn btn-secondary">
+              Submit Another Request
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script defer src="js/demo-page.js"></script>
+</body>
+</html>
